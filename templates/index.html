@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Checker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="main-box">
+
+        <div class="intro">
+            <h2>Password Safety Tool</h2>
+            <p>Check how strong your password is and whether it has appeared in breaches.</p>
+        </div>
+
+        <div class="input-section">
+            <label for="passwordInput">Enter Password</label>
+            <input type="password" id="passwordInput" placeholder="Type password to analyze...">
+
+            <button onclick="runCheck()" class="start-btn">Run Analysis</button>
+        </div>
+
+        <!-- Hidden until button is pressed -->
+        <div id="results" class="results hidden">
+            <h3>Results</h3>
+            <p id="strengthText"></p>
+            <p id="breachText"></p>
+        </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script>
+        function runCheck() {
+            // Show strength immediately
+            const pwd = document.getElementById("passwordInput").value;
+            document.getElementById("results").classList.remove("hidden");
+
+            // Trigger the strength checker
+            passwordInput.dispatchEvent(new Event("input"));
+
+            // Trigger breach checker
+            checkBreach();
+        }
+    </script>
+
+</body>
+</html>
